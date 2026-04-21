@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Kumpulan Write-Up CTF Indonesia</title>
+    <!-- Font Awesome 6 (Free) untuk ikon sosial media -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Container utama biar footer nempel di bawah */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+            flex: 1;
+        }
+
+        h1, h2 {
+            font-family: 'Courier New', monospace;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            word-break: break-word;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+        }
+
+        h2 {
+            font-size: 1.4rem;
+        }
+
+        /* Tabel responsive: scroll horizontal di layar kecil */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 30px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 14px;
+            min-width: 600px;
+        }
+
+        th, td {
+            border: 1px solid #000;
+            padding: 10px 12px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        a {
+            color: #0000EE;
+            text-decoration: none;
+            word-break: break-word;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .note {
+            font-style: italic;
+            margin-top: 20px;
+            font-size: 12px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-left: 3px solid #000;
+        }
+
+        /* ========= FOOTER VANILLA CSS (responsive, mirip Tailwind) ========= */
+        .footer {
+            margin-top: auto;
+            border-top: 1px solid #e5e7eb;     /* border-t */
+            padding: 1rem 1.5rem;              /* p-4 */
+            background: #ffffff;
+        }
+
+        /* dark mode tidak wajib, tapi biar mirip, saya kasih opsi media query */
+        @media (prefers-color-scheme: dark) {
+            .footer {
+                border-top-color: #1f2937;      /* dark:border-gray-800 */
+                background: #111827;
+            }
+            .footer .connect-text {
+                color: #9ca3af;                 /* text-gray-400 */
+            }
+            body.dark-mode-support .footer,
+            .footer {
+                background: #111827;
+            }
+            .footer .social-link {
+                background-color: #1f2937;      /* dark:bg-gray-700 */
+                color: #e5e7eb;                /* text-gray-200 */
+            }
+            .footer .social-link:hover {
+                background-color: #374151;
+                color: white;
+            }
+            /* penyesuaian background ikon spesifik */
+            .footer .social-link.linkedin {
+                background-color: #1e3a8a20;
+                color: #3b82f6;
+            }
+            .footer .social-link.instagram {
+                background-color: #83184320;
+                color: #ec4899;
+            }
+            .footer .social-link.github {
+                background-color: #1f2937;
+                color: #e5e7eb;
+            }
+            .footer .social-link.linkedin:hover {
+                background-color: #2563eb;
+                color: white;
+            }
+            .footer .social-link.instagram:hover {
+                background-color: #db2777;
+                color: white;
+            }
+            .footer .social-link.github:hover {
+                background-color: #111827;
+                color: white;
+            }
+        }
+
+        /* teks "Connect with Me" */
+        .connect-text {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #6b7280;          /* text-gray-400 */
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        /* wrapper ikon flex */
+        .social-icons {
+            display: flex;
+            align-items: center;
+            gap: 12px;               /* gap-3 = 0.75rem */
+            flex-wrap: wrap;
+        }
+
+        /* style dasar setiap ikon link */
+        .social-link {
+            width: 36px;             /* w-9 = 2.25rem = 36px */
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;     /* rounded-xl */
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        /* warna spesifik masing-masing (versi light mode) */
+        .social-link.linkedin {
+            background-color: #eff6ff;   /* bg-blue-50 */
+            color: #2563eb;             /* text-blue-600 */
+        }
+        .social-link.instagram {
+            background-color: #fdf2f8;   /* bg-pink-50 */
+            color: #db2777;             /* text-pink-600 */
+        }
+        .social-link.github {
+            background-color: #f3f4f6;   /* bg-gray-100 */
+            color: #374151;             /* text-gray-700 */
+        }
+
+        /* hover effects */
+        .social-link.linkedin:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+        .social-link.instagram:hover {
+            background-color: #db2777;
+            color: white;
+        }
+        .social-link.github:hover {
+            background-color: #111827;
+            color: white;
+        }
+
+        /* responsive tambahan untuk mobile */
+        @media (max-width: 640px) {
+            .container {
+                padding: 12px;
+            }
+            th, td {
+                padding: 6px 8px;
+                font-size: 12px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            .footer {
+                padding: 0.75rem 1rem;
+            }
+            .social-link {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+        }
+
+        /* tampilan dark mode otomatis mengikuti preferensi sistem */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #111827;
+                color: #f3f4f6;
+            }
+            h1, h2 {
+                border-bottom-color: #374151;
+            }
+            th, td {
+                border-color: #374151;
+            }
+            th {
+                background-color: #1f2937;
+                color: #e5e7eb;
+            }
+            a {
+                color: #60a5fa;
+            }
+            .note {
+                background: #1e293b;
+                border-left-color: #60a5fa;
+                color: #d1d5db;
+            }
+            .table-wrapper {
+                border-color: #374151;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Arsip Write-Up CTF Indonesia by Zidane</h1>
+    <p><em>Daftar write-up dari berbagai kompetisi CTF lokal (Gemastik, FindIT, COMPFEST, Technofair, Hology, dll)</em></p>
+
+    <!-- GEMASTIK -->
+    <h2>🏆 GEMASTIK (Gemastik 9 - 17)</h2>
+    <div class="table-wrapper">
+    <table>
+        <thead>
+            <tr><th>Tahun / Babak</th><th>Kategori / Tim</th><th>Deskripsi</th><th>Link / Sumber</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Gemastik 12 - 2017</td><td>WU Penyisihan</td><td>Format PDF langsung</td><td><a href="https://github.com/bayuiqballl/Write-Up-penyisihan-CTF-Gemastik-12/blob/master/write%20up%20CTF%20Gemastik.pdf" target="_blank">GitHub PDF</a></td></tr>
+            <tr><td>Gemastik 15 - 2022</td><td>Crypto (patarisac)</td><td>WU kriptografi lengkap</td><td><a href="https://patarisac.github.io/gemastik15-crypto-writeup/" target="_blank">patarisac.github.io</a></td></tr>
+            <tr><td>Gemastik 16 - 2023</td><td>Crypto (patarisac)</td><td>WU kriptografi</td><td><a href="https://patarisac.github.io/gemastik16-crypto-writeup/" target="_blank">patarisac.github.io</a></td></tr>
+            <tr><td>Gemastik 15 - 2022</td><td>Anak Kemaren Sore</td><td>WU tim (multicategory)</td><td><a href="https://github.com/anak-kemaren-sore/writeup" target="_blank">GitHub - anak-kemaren-sore</a></td></tr>
+            <tr><td>Gemastik 16 - 2023</td><td>TCP1P (quals)</td><td>WU quals Team TCP1P</td><td><a href="https://hackmd.io/@Solderet/Gemastik-Quals-2023-Writeup" target="_blank">HackMD</a></td></tr>
+            <tr><td>Gemastik 17 - 2024</td><td>Warm-up Homebrew</td><td>WU warm-up</td><td><a href="https://hackmd.io/@homebrew-upi/Gemastik24_WarmUp" target="_blank">HackMD</a></td></tr>
+            <tr><td>Gemastik 17 - 2024</td><td>XSS Challenge</td><td>Baby XSS & Karbit</td><td><a href="https://hackmd.io/@abdinata/GEMASTIK2024-XSS" target="_blank">HackMD</a></td></tr>
+            <tr><td>Gemastik 17 - 2024</td><td>FJB Final</td><td>Post-event challenge</td><td><a href="https://hackmd.io/@yqroo/H1ulEhGA0" target="_blank">HackMD</a></td></tr>
+            <tr><td>Gemastik 17 - 2024</td><td>nopedawn</td><td>Crypto, Forensic, RE, Web</td><td><a href="https://nopedawn.github.io/posts/ctfs/2024/gemastik-17-xvii-qual-ctf-2024/" target="_blank">nopedawn.github.io</a></td></tr>
+            <tr><td>Gemastik 2024</td><td>Exploits</td><td>Format Scribd PDF</td><td><a href="https://www.scribd.com/document/786636678/GEMASTIK-2024" target="_blank">Scribd</a></td></tr>
+            <tr><td>Gemastik 2024</td><td>Official Soal</td><td>Soal + intended writeup penyisihan</td><td><a href="https://github.com/ctf-gemastik/penyisihan-2024" target="_blank">GitHub - ctf-gemastik/penyisihan-2024</a></td></tr>
+            <tr><td>Gemastik (multi-tahun)</td><td>Official panitia</td><td>Repo soal & writeup resmi</td><td><a href="https://github.com/ctf-gemastik/penyisihan" target="_blank">GitHub - ctf-gemastik/penyisihan</a></td></tr>
+            <tr><td>Gemastik 9 - 2016</td><td>BRAHMASTRA</td><td>WU tim BRAHMASTRA</td><td><a href="https://docplayer.info/73038744-Brahmastra-ctf-team-write-up-gemastik-9.html" target="_blank">docplayer.info</a></td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <!-- FINDIT -->
+    <h2>🔍 FINDIT (FindIT UGM)</h2>
+    <div class="table-wrapper">
+    <table>
+        <thead><tr><th>Tahun / Babak</th><th>Tim / Sumber</th><th>Deskripsi</th><th>Link</th></tr></thead>
+        <tbody>
+            <tr><td>FindIT 2024</td><td>W-zrd</td><td>Challenge & Solution archive (Qual & Final)</td><td><a href="https://github.com/W-zrd/FindIT-CTF-2024" target="_blank">GitHub - W-zrd/FindIT-CTF-2024</a></td></tr>
+            <tr><td>FindIT 2025 Warm-Up</td><td>Official panitia</td><td>WU resmi warm-up</td><td><a href="https://github.com/Find-IT-UGM/CTF-2025-Warm-Up-WU" target="_blank">GitHub - Find-IT-UGM/CTF-2025-Warm-Up-WU</a></td></tr>
+            <tr><td>FindIT 2026 Penyisihan</td><td>Official panitia</td><td>WU resmi penyisihan</td><td><a href="https://github.com/Find-IT-UGM/CTF-2026-WriteUp-Penyisihan" target="_blank">GitHub - Find-IT-UGM/CTF-2026-WriteUp-Penyisihan</a></td></tr>
+            <tr><td>FindIT 2022</td><td>kos0ng</td><td>Kumpulan write-up</td><td><a href="https://github.com/kos0ng/ctf-writeups" target="_blank">GitHub - kos0ng/ctf-writeups</a></td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <!-- COMPFEST -->
+    <h2>🎮 COMPFEST (14 - 16)</h2>
+    <div class="table-wrapper">
+    <table>
+        <thead><tr><th>Tahun / Babak</th><th>Tim / Sumber</th><th>Deskripsi</th><th>Link</th></tr></thead>
+        <tbody>
+            <tr><td>COMPFEST 16 - 2024</td><td>keii</td><td>WU Forensic (Qual & Final)</td><td><a href="https://hackmd.io/@keii/Hklp5hPoIkg" target="_blank">HackMD</a></td></tr>
+            <tr><td>COMPFEST 15 & 16</td><td>Official panitia</td><td>Repo soal resmi</td><td><a href="https://github.com/ctfcompfest" target="_blank">GitHub - ctfcompfest</a></td></tr>
+            <tr><td>COMPFEST 2021-2024</td><td>Anak Kemaren Sore</td><td>WU tim (berbagai event)</td><td><a href="https://github.com/anak-kemaren-sore/writeup" target="_blank">GitHub - anak-kemaren-sore</a></td></tr>
+            <tr><td>COMPFEST 14-16 (2022-2024)</td><td>daffainfo</td><td>558+ WU + tabel event Indonesia</td><td><a href="https://github.com/daffainfo/ctf-writeup" target="_blank">GitHub - daffainfo/ctf-writeup</a></td></tr>
+        </tbody>
+    </table>
+    </div>
+
+    <!-- TECHNOFAIR & HOLOGY -->
+    <h2>⚙️ TECHNOFAIR & HOLOGY</h2>
+    <div class="table-wrapper">
+    <table>
+        <thead><tr><th>Event / Tahun</th><th>Babak / Tim</th><th>Deskripsi</th><th>Link</th></tr></thead>
+        <tbody>
+            <tr><td>Technofair 8.0 - 2021</td><td>Crypto Final</td><td>WU oleh Alvin Ferdiansyah</td><td><a href="https://alvinferd.medium.com/writeup-final-technofair-8-0-cryptography-6ee3be73ada" target="_blank">Medium</a></td></tr>
+            <tr><td>Technofair 9.0 - 2022</td><td>Anak Kemaren Sore</td><td>WU tim</td><td><a href="https://github.com/anak-kemaren-sore/writeup" target="_blank">GitHub (sama seperti di atas)</a></td></tr>
+            <tr><td>Hology 3.0 - 2020</td><td>tripoloski</td><td>WU Pwn</td><td><a href="https://tripoloski1337.github.io/ctf/2020/11/03/writeup-hology-3.0-Universitas-Brawijaya.html" target="_blank">tripoloski1337.github.io</a></td></tr>
+            <tr><td>Hology 5.0 - 2022</td><td>Anak Kemaren Sore</td><td>WU tim</td><td><a href="https://github.com/anak-kemaren-sore/writeup" target="_blank">GitHub - anak-kemaren-sore</a></td></tr>
+        </tbody>
+    </table>
+    </div>
+
+        <!-- KOLEKSI AGREGAT -->
+    <h2>📦 Arsip Agregat & Multi-Event (Indonesia)</h2>
+    <div class="table-wrapper" style="border: 1px solid #000; border-radius: 4px; overflow-x: auto; margin-bottom: 30px;">
+        <table style="border-collapse: collapse; width: 100%; font-size: 14px; min-width: 600px;">
+            <thead>
+                <tr>
+                    <th style="border: 1px solid #000; padding: 10px 12px; background-color: #f2f2f2; font-weight: bold; text-align: left;">Pemilik / Tim</th>
+                    <th style="border: 1px solid #000; padding: 10px 12px; background-color: #f2f2f2; font-weight: bold; text-align: left;">Rentang Tahun</th>
+                    <th style="border: 1px solid #000; padding: 10px 12px; background-color: #f2f2f2; font-weight: bold; text-align: left;">Cakupan</th>
+                    <th style="border: 1px solid #000; padding: 10px 12px; background-color: #f2f2f2; font-weight: bold; text-align: left;">Link</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">Wrth1/CTF-Writeups</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">2021-2024</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">Gemastik, FindIT, Technofair, Hology, COMPFEST</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;"><a href="https://github.com/Wrth1/CTF-Writeups" target="_blank" style="color: #0000EE; text-decoration: none;">GitHub - Wrth1</a></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">53buahapel/kumpulan-CTF-writeup</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">2020-2023</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">Tim Indonesia & internasional</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;"><a href="https://github.com/53buahapel/kumpulan-CTF-writeup" target="_blank" style="color: #0000EE; text-decoration: none;">GitHub - 53buahapel</a></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">anak-kemaren-sore/writeup</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">2021-2024</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">Multi-event lokal</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;"><a href="https://github.com/anak-kemaren-sore/writeup" target="_blank" style="color: #0000EE; text-decoration: none;">GitHub - anak-kemaren-sore</a></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">daffainfo/ctf-writeup</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">2021-2024</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">558+ writeup bilingual (EN/ID) - event Indonesia terlengkap</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;"><a href="https://github.com/daffainfo/ctf-writeup" target="_blank" style="color: #0000EE; text-decoration: none;">GitHub - daffainfo</a></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">ctf-itb/writeup</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">2020-2023</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">Mahasiswa ITB</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;"><a href="https://github.com/ctf-itb/writeup" target="_blank" style="color: #0000EE; text-decoration: none;">GitHub - ctf-itb</a></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">SandWithCheese/ctf-writeups</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">2022-2024</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">Event lokal Indonesia + internasional</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;"><a href="https://github.com/SandWithCheese/ctf-writeups" target="_blank" style="color: #0000EE; text-decoration: none;">GitHub - SandWithCheese</a></td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">IloveNooodles/CTFs</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">2021-2024</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;">Journey & writeup CTF Indonesia</td>
+                    <td style="border: 1px solid #000; padding: 10px 12px; vertical-align: top;"><a href="https://github.com/IloveNooodles/CTFs" target="_blank" style="color: #0000EE; text-decoration: none;">GitHub - IloveNooodles</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note">
+        <strong>📌 Catatan:</strong> Semua link mengarah ke sumber asli (GitHub, HackMD, Medium, dll). Jika ada link mati, silakan cek repo masing-masing.
+    </div>
+</div>
+
+<!-- FOOTER dengan gaya vanilla CSS (responsive, tanpa Tailwind) -->
+<footer class="footer">
+    <div class="connect-text">Connect with Me</div>
+    <div class="social-icons">
+        <a href="https://linkedin.com/in/zidane-solahudin-573933345" target="_blank" class="social-link linkedin" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="https://instagram.com/zdansln" target="_blank" class="social-link instagram" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://github.com/Hotaru-git3" target="_blank" class="social-link github" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+    </div>
+</footer>
+
+</body>
+</html>
